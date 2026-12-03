@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEITBA mobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1F38;--blue:#1A3C6E;--b3:#34588C;--b5:#93A9C9;--b6:#C9D5E6;--b7:#EEF2F8;--ink:#0F1F38;--mute:#556173;--rule:#DCE2EB;--warn:#B3311A;--ok:#1E7A4C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
+.mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.states{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-family:var(--font-sans,Archivo)}
+.states button{font:600 12px inherit;font-family:inherit;padding:6px 10px;border:1px solid var(--border,#555);background:transparent;color:var(--foreground,#ddd);border-radius:6px;cursor:pointer}
+.states button[aria-pressed=true]{background:var(--primary,#4a7ad0);color:var(--primary-foreground,#fff);border-color:transparent}
+.phone{width:375px;height:760px;background:#fff;color:var(--ink);position:relative;overflow:hidden;border-radius:32px;box-shadow:0 0 0 8px #111}
+header{height:60px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:6px 16px 0}
+.brand{color:#fff;font-weight:800;font-size:21px;font-variation-settings:"wdth" 118;background:none;border:0;cursor:pointer}
+.brand span{color:var(--b6)}
+.avbtn{position:relative;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--navy);border:0;font:800 14px Archivo,sans-serif;cursor:pointer}
+.avbtn:after{content:"";position:absolute;inset:-6px}
+.login{font:600 13px Archivo,sans-serif;color:var(--navy);background:#fff;border:0;padding:8px 12px;cursor:pointer}
+main{position:absolute;top:60px;bottom:64px;left:0;right:0;overflow:auto;padding:18px 18px 28px}
+h1{font-size:25px;font-weight:800;font-variation-settings:"wdth" 112;text-wrap:balance}
+h2{font-size:17px;font-weight:800;font-variation-settings:"wdth" 106;margin:24px 0 4px}
+.sub{font-size:14px;color:var(--mute);margin-top:4px;text-wrap:pretty}
+a,.lk{color:var(--blue);font-weight:600;text-decoration:none;font-size:13px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;background:var(--blue);color:#fff;font:600 15px Archivo,sans-serif;border:0;margin-top:12px;cursor:pointer;transition:transform .12s}
+.btn.sec{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn:active,.row:active{transform:scale(.98)}
+.btn:focus-visible,.row:focus-visible,nav button:focus-visible,.avbtn:focus-visible,.menu button:focus-visible{outline:2px solid var(--b3);outline-offset:2px}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;border:0;border-top:1px solid var(--rule);background:none;text-align:left;font:15px Archivo,sans-serif;color:var(--ink);cursor:pointer}
+.row .tx{flex:1;min-width:0}
+.row small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.row .n{font-size:12px;color:var(--mute)}
+.chev{width:16px;height:16px;flex:none;color:var(--b5)}
+.cls{display:flex;gap:10px;align-items:stretch;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
+.cls .t{width:44px;font-size:12px;color:var(--mute);padding-top:6px}
+.cls .b{flex:1;background:var(--blue);color:#fff;padding:7px 10px;border-left:4px solid var(--navy)}
+.cls .b.l{background:var(--b7);color:var(--ink);border-color:var(--b3)}
+.cls .b.x{background:#fff;color:var(--ink);outline:2px solid var(--warn);outline-offset:-2px;border-color:var(--warn)}
+.cls .b small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.stamp{display:inline-block;background:var(--warn);color:#fff;font-size:12px;font-weight:700;padding:3px 6px;margin-top:6px}
+.unlock{border:1.5px solid var(--ok);padding:10px 12px;font-size:14px;margin-top:8px}
+.unlock b{color:var(--ok)}
+.yr{font-size:12px;font-weight:700;color:var(--mute);margin:16px 0 6px;letter-spacing:.02em}
+.sj{display:flex;gap:8px;align-items:center;border:1.5px solid var(--navy);padding:9px 10px;font-size:14px;margin-bottom:6px}
+.sj.done{background:var(--navy);color:#fff}
+.sj.can{border-color:var(--ok)} .sj.can em{margin-left:auto;color:var(--ok);font-style:normal;font-weight:700;font-size:12px}
+.sj.lock{border-style:dashed;border-color:var(--mute);color:var(--mute)} .sj.lock em{margin-left:auto;font-style:normal;font-size:12px}
+.search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--b5);padding:0 12px;min-height:44px;margin-top:14px;color:var(--mute);font-size:15px}
+.search svg{width:18px;height:18px}
+.empty{border:1.5px dashed var(--b5);padding:14px;margin-top:8px;font-size:14px;color:var(--mute)}
+.empty .btn{margin-top:10px}
+.err{border-left:4px solid var(--warn);background:#FBEFEC;padding:12px 14px;font-size:14px;margin-top:8px}
+.err .btn{margin-top:10px;width:auto;padding:0 16px;min-height:40px}
+.sk{background:linear-gradient(90deg,#E8EDF4,#F3F6FA,#E8EDF4);background-size:200% 100%;animation:sh 1.2s linear infinite;height:14px;margin:10px 0}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}.btn,.row{transition:none}}
+nav{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--navy);display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;color:var(--b5);font:600 11px Archivo,sans-serif;cursor:pointer;padding-bottom:6px}
+nav svg{width:22px;height:22px}
+nav button[aria-current=page]{color:#fff;font-weight:800}
+nav button[aria-current=page]:before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:#fff}
+.menu{position:absolute;right:10px;top:56px;width:220px;background:#fff;border:1px solid var(--rule);box-shadow:0 1px 2px rgba(15,31,56,.08),0 8px 24px rgba(15,31,56,.16);display:none;z-index:5}
+.menu.on{display:block}
+.menu button{display:flex;justify-content:space-between;width:100%;min-height:44px;padding:0 14px;border:0;background:none;font:15px Archivo,sans-serif;color:var(--ink);text-align:left;align-items:center;cursor:pointer}
+.menu button+button{border-top:1px solid var(--rule)}
+.menu .seg{font-size:12px;color:var(--mute)} .menu .seg b{color:var(--navy)}
+.view{display:none}.view.on{display:block}
+</style>
+</head>
+<body>
+<div class="states" role="group" aria-label="Estado del prototipo">
+  <button data-s="in" aria-pressed="true">Con sesión</button>
+  <button data-s="out" aria-pressed="false">Sin sesión</button>
+  <button data-s="loading" aria-pressed="false">Cargando</button>
+  <button data-s="error" aria-pressed="false">Error</button>
+</div>
+<div class="phone">
+  <header>
+    <button class="brand" data-go="inicio" aria-label="Inicio CEITBA">CEIT<span>BA</span></button>
+    <button class="avbtn" id="av" aria-haspopup="menu" aria-expanded="false" aria-label="Menú de Sofía">S</button>
+    <button class="login" id="lg" hidden>Ingresar</button>
+  </header>
+  <div class="menu" id="menu" role="menu">
+    <button role="menuitem">Mi perfil</button>
+    <button role="menuitem">Asistentes de IA</button>
+    <button role="menuitem">Idioma <span class="seg"><b>ES</b> · EN</span></button>
+    <button role="menuitem">Tema <span class="seg"><b>Claro</b> · Oscuro</span></button>
+    <button role="menuitem">Cerrar sesión</button>
+  </div>
+  <main id="main">
+    <section class="view on" data-v="inicio"></section>
+    <section class="view" data-v="horarios">
+      <h1>Tus horarios</h1>
+      <button class="row"><span class="tx">1C 2027<small>4 materias · 1 choque</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="row"><span class="tx">2C 2026<small>5 materias</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="btn">Armar un horario nuevo</button>
+    </section>
+    <section class="view" data-v="apuntes">
+      <h1>Apuntes</h1>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscá una materia o un código</div>
+      <h2>Tus materias</h2>
+      <button class="row"><span class="tx">Sistemas Operativos<small class="mono">72.11</small></span><span class="n">12 archivos</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="row"><span class="tx">Física II<small class="mono">93.41</small></span><span class="n">8 archivos</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="empty"><b style="color:var(--ink)">Probabilidad y Estadística</b> <span class="mono">81.02</span> no tiene apuntes todavía.<button class="btn sec">Subí el primero</button></div>
+    </section>
+    <section class="view" data-v="correlativas">
+      <h1>Correlativas</h1>
+      <p class="sub">Ingeniería Informática · plan 2022</p>
+      <div class="yr">2.º AÑO</div>
+      <div class="sj done"><b class="mono">93.41</b>Física II · aprobada</div>
+      <div class="sj"><b class="mono">72.11</b>Sistemas Operativos · cursando</div>
+      <div class="yr">3.er AÑO</div>
+      <div class="sj can"><b class="mono">72.40</b>Ing. de Software<em>si aprobás 72.11</em></div>
+      <div class="sj lock"><b class="mono">72.41</b>Ing. de Software II<em>pide 72.40</em></div>
+    </section>
+    <section class="view" data-v="newsletter">
+      <h1>Newsletter</h1>
+      <button class="row"><span class="tx">Charla: pasantías en tecnología<small>jue 15/4 · 18:30 · Aula Magna</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="row"><span class="tx">Torneo de fútbol 5<small>Inscripción hasta el 20/4</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+    </section>
+  </main>
+  <nav aria-label="Secciones">
+    <button data-go="inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Inicio</button>
+    <button data-go="horarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Horarios</button>
+    <button data-go="apuntes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Apuntes</button>
+    <button data-go="correlativas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M7.3 7.3 11 16.6M16.7 7.3 13 16.6"/></svg>Correlativas</button>
+    <button data-go="newsletter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 8h10M7 12h4M7 16h4M14 12h3v4h-3z"/></svg>Newsletter</button>
+  </nav>
+</div>
+<template id="t-in">
+  <h1>Hola, Sofía</h1>
+  <h2>Hoy cursás</h2>
+  <div class="cls"><span class="t mono">08:00</span><div class="b"><b class="mono">72.11</b> Sistemas Operativos<small>hasta 11:00 · Aula 401</small></div></div>
+  <div class="cls"><span class="t mono">14:00</span><div class="b x"><b class="mono">72.40</b> Ing. de Software, com. A<small>se superpone con 93.41 a las 15:00</small><span class="stamp">Choque</span></div></div>
+  <button class="btn sec" data-go="horarios">Resolver en Horarios</button>
+  <h2>Apuntes de tus materias</h2>
+  <button class="row" data-go="apuntes"><span class="tx">Resumen 1er parcial<small class="mono">72.11 Sistemas Operativos</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="row" data-go="apuntes"><span class="tx">Finales resueltos 2023–2025<small class="mono">93.41 Física II</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+  <h2>Próximas materias</h2>
+  <div class="unlock">Si aprobás <b class="mono">72.11</b>, en 2C podés cursar <b class="mono">72.40</b> Ing. de Software.</div>
+  <h2>Beneficios</h2>
+  <button class="row"><span class="tx">Deportes<small>Canchas, ligas y torneos</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="row"><span class="tx">Descuentos<small>Comida, librerías y gimnasios</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+</template>
+<template id="t-out">
+  <h1>Centro de Estudiantes del ITBA</h1>
+  <p class="sub">Entrá con tu cuenta @itba.edu.ar para ver tu horario, los apuntes de tus materias y tus correlativas.</p>
+  <button class="btn">Ingresar con Google</button>
+  <h2>Herramientas</h2>
+  <button class="row" data-go="horarios"><span class="tx">Combinador de horarios<small>Todas las combinaciones de tus materias</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="row" data-go="apuntes"><span class="tx">Apuntes<small>Resúmenes y finales por materia</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="row" data-go="correlativas"><span class="tx">Correlativas<small>Qué materias se te habilitan</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+  <h2>Beneficios</h2>
+  <button class="row"><span class="tx">Deportes<small>Canchas, ligas y torneos</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+  <h2>Sumate al CEITBA</h2>
+  <p class="sub">¿Querés proponer un proyecto o sumarte a un equipo? <a href="#">Escribinos</a></p>
+</template>
+<template id="t-loading">
+  <div class="sk" style="width:55%;height:26px"></div>
+  <h2>Hoy cursás</h2><div class="sk"></div><div class="sk" style="width:80%"></div>
+  <h2>Apuntes de tus materias</h2><div class="sk"></div><div class="sk" style="width:70%"></div>
+</template>
+<template id="t-error">
+  <h1>Hola, Sofía</h1>
+  <h2>Hoy cursás</h2>
+  <div class="err">No pudimos cargar tu horario. Revisá tu conexión y probá de nuevo.<br><button class="btn">Reintentar</button></div>
+  <h2>Apuntes de tus materias</h2>
+  <button class="row" data-go="apuntes"><span class="tx">Resumen 1er parcial<small class="mono">72.11 Sistemas Operativos</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+</template>
+<script>
+var state='in',home=document.querySelector('[data-v=inicio]'),menu=document.getElementById('menu'),av=document.getElementById('av'),lg=document.getElementById('lg');
+function go(v){document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.dataset.v===v)});
+  document.querySelectorAll('nav button').forEach(function(b){b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  document.getElementById('main').scrollTop=0;closeMenu()}
+function setState(s){state=s;home.innerHTML=document.getElementById('t-'+s).innerHTML;
+  av.hidden=s==='out';lg.hidden=s!=='out';
+  document.querySelectorAll('.states button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===s)});go('inicio')}
+function closeMenu(){menu.classList.remove('on');av.setAttribute('aria-expanded','false')}
+av.addEventListener('click',function(e){e.stopPropagation();var o=menu.classList.toggle('on');av.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
+  var s=e.target.closest('[data-s]');if(s)setState(s.dataset.s);if(!e.target.closest('.menu'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+setState('in');
+</script>
+</body>
+</html>
