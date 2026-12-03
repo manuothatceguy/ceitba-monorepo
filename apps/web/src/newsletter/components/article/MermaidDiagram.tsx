@@ -58,7 +58,7 @@ export default function MermaidDiagram({ code }: MermaidDiagramProps) {
           startOnLoad: false,
           securityLevel: 'strict',
           theme: dark ? 'dark' : 'neutral',
-          fontFamily: '"Source Sans 3", system-ui, sans-serif',
+          fontFamily: '"Archivo", system-ui, sans-serif',
         })
         const { svg: out } = await mermaid.render(id, source)
         if (!cancelled) { setSvg(out); setFailed(false) }

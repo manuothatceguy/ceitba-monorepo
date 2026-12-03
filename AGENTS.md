@@ -66,7 +66,9 @@ version updates against `main`.
 ## Cross-app rules
 
 - **Specs and docs are written in English** unless a doc says otherwise. Only UI copy is bilingual (es/en).
-- **UI work**: read `docs/EDITORIAL_UI_SYSTEM.md` first. It is binding. Build UI from the shared kit in
+- **UI work**: read `apps/web/DESIGN.md` first. It is binding for the student side and supersedes
+  `docs/EDITORIAL_UI_SYSTEM.md` there (`docs/adr/0005-student-visual-system.md`); staff screens still follow the
+  editorial doc's layout rules. Build UI from the shared kit in
   `apps/web/src/components/ui` instead of hand-rolling markup, and keep one navigation bar per page (§6 "Navigation
   depth").
 - **Auth**: the web app authenticates against the API with an **HttpOnly session cookie** (the API-issued JWT);

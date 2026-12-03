@@ -214,7 +214,7 @@ function SetsPanel({ sets }: { sets: ReturnType<typeof useLoad<Awaited<ReturnTyp
           <div className="relative">
             <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('manage.wikiAi.evals.addSubject')} aria-label={t('manage.wikiAi.evals.addSubject')} className={inputClass()} />
             {options.length > 0 && (
-              <ul className="absolute z-20 left-0 right-0 mt-1 max-h-56 overflow-y-auto rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-card-hover">
+              <ul className="absolute z-20 left-0 right-0 mt-1 max-h-56 overflow-y-auto rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-overlay">
                 {options.map((s) => (
                   <li key={s.subjectId}>
                     <button type="button" className="w-full min-h-[44px] text-left px-3 py-2 font-body text-body-sm text-ink-primary dark:text-night-text hover:bg-primary-50 dark:hover:bg-primary-900" onClick={() => { if (!picked.some((p) => p.subjectId === s.subjectId)) setPicked([...picked, s]); setQ(''); setOptions([]) }}>

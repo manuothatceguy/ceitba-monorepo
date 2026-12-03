@@ -255,7 +255,7 @@ const CourseView: React.FC<CourseViewProps> = ({
       {/* The main step once subjects are picked; sticks to the bottom of
           the screen while scrolling the catalog. */}
       {selectedCourses.length > 0 && (
-        <div className="sticky bottom-4 z-20 mt-6 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-card-hover">
+        <div className="sticky bottom-4 z-20 mt-6 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-overlay">
           <p className="font-body text-body-sm text-ink-secondary dark:text-night-muted">
             {summary}
             {conflictReport.totalConflicts > 0 && (

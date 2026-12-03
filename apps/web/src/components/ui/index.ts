@@ -1,5 +1,4 @@
-// The shared UI kit. Every section (main site, /manage, scheduler,
-// newsletter) builds on these; see docs/EDITORIAL_UI_SYSTEM.md §7–8.
+// The shared UI kit. Every section (main site, /manage, scheduler, newsletter) builds on these. The visual system is in apps/web/DESIGN.md
 export { default as Button, IconButton, CloseIcon } from './Button'
 export { buttonClass, iconButtonClass } from './buttonClass'
 export type { ButtonVariant, ButtonSize } from './buttonClass'
@@ -20,3 +19,4 @@ export { toast } from './toastStore'
 export { Toaster } from './Toaster'
 export { default as Modal } from '../Modal'
 export { default as ConfirmDialog } from '../ConfirmDialog'
+export { CorrelativasIcon } from './icons'

@@ -138,7 +138,7 @@ export default function Calendar({ events, selectedDate, onSelectDate, onMonthCh
                 <span
                   className={[
                     'w-1.5 h-1.5 rounded-full',
-                    isSelected ? 'bg-accent' : 'bg-accent-400',
+                    isSelected ? 'bg-white' : 'bg-accent-400 dark:bg-night-primary',
                   ].join(' ')}
                   aria-hidden="true"
                 />

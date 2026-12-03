@@ -5,9 +5,9 @@ import { buttonClass, iconButtonClass } from './buttonClass'
 import { dismiss, subscribeToasts, toastSnapshot, type ToastTone } from './toastStore'
 
 const BORDER: Record<ToastTone, string> = {
-  success: 'border-l-emerald-500',
-  error: 'border-l-red-500',
-  info: 'border-l-primary',
+  success: 'border-l-success dark:border-l-success-night',
+  error: 'border-l-danger dark:border-l-danger-night',
+  info: 'border-l-primary dark:border-l-night-primary',
 }
 
 export function Toaster() {
@@ -19,14 +19,14 @@ export function Toaster() {
         <div
           key={it.id}
           role={it.tone === 'error' ? 'alert' : 'status'}
-          className={`pointer-events-auto flex items-start gap-2 pl-4 pr-1 py-1 rounded-xs border border-border border-l-4 dark:border-night-border bg-white dark:bg-night-surface shadow-card animate-fade-in ${BORDER[it.tone]}`}
+          className={`pointer-events-auto flex items-start gap-2 pl-4 pr-1 py-1 border border-border border-l-4 dark:border-night-border bg-white dark:bg-night-surface shadow-overlay animate-fade-in ${BORDER[it.tone]}`}
         >
           <p className="flex-1 py-2.5 font-body text-body-sm text-ink-primary dark:text-night-text">{it.message}</p>
           {it.action && (
             <button
               type="button"
               onClick={() => { it.action?.onClick(); dismiss(it.id) }}
-              className={buttonClass({ variant: 'ghost', size: 'sm', className: 'text-primary! dark:text-primary-300!' })}
+              className={buttonClass({ variant: 'ghost', size: 'sm', className: 'text-primary! dark:text-night-primary!' })}
             >
               {it.action.label}
             </button>

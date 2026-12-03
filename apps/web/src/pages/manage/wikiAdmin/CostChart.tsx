@@ -116,7 +116,7 @@ export default function CostChart({ rows, order, labelOf }: { rows: CostRow[]; o
           </svg>
           {hover && (
             <div
-              className="pointer-events-none absolute z-10 px-2 py-1 rounded-xs border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-card font-body text-body-sm text-ink-primary dark:text-night-text whitespace-nowrap"
+              className="pointer-events-none absolute z-10 px-2 py-1 rounded-xs border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-overlay font-body text-body-sm text-ink-primary dark:text-night-text whitespace-nowrap"
               style={{ left: hover.x, top: hover.y, transform: 'translate(-50%, calc(-100% - 6px))' }}
             >
               <span className="font-mono text-label text-ink-secondary dark:text-night-muted">{hover.week}</span>

@@ -32,11 +32,11 @@ export default function Switch({
         <span className="leading-snug">{label}</span>
         <span
           aria-hidden="true"
-          className={`relative inline-flex shrink-0 w-10 h-6 rounded-full transition-colors duration-150 ${
-            checked ? 'bg-primary dark:bg-primary-400' : 'bg-border dark:bg-night-border'
+          className={`relative inline-flex shrink-0 w-10 h-6 rounded-full border-[1.5px] transition-colors duration-150 ${
+            checked ? 'bg-primary border-primary dark:bg-night-primary dark:border-night-primary' : 'bg-white border-ramp-2 dark:bg-transparent'
           }`}
         >
-          <span className={`absolute top-1 left-1 w-4 h-4 rounded-full bg-white shadow-card transition-transform duration-150 ${checked ? 'translate-x-4' : ''}`} />
+          <span className={`absolute top-[3px] left-[3px] w-[15px] h-[15px] rounded-full transition-transform duration-150 ${checked ? 'translate-x-4 bg-white dark:bg-navy' : 'bg-ramp-2'}`} />
         </span>
       </button>
       {hint && <p className="font-body text-label text-ink-secondary dark:text-night-muted">{hint}</p>}

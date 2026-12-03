@@ -9,7 +9,7 @@ import type { IsoDate, Organization } from '../../types'
 // Mirrors the GeoFill in ArticleCard — kept local so preview has no router dependency
 const GEO_BG: Record<string, string> = {
   blue:   'bg-primary-500',
-  amber:  'bg-accent-400',
+  amber:  'bg-amber-400',
   green:  'bg-emerald-600',
   violet: 'bg-violet-600',
 }

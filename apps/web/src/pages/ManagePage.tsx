@@ -138,7 +138,7 @@ function Rail({ current }: { current: Area }) {
               >
                 <span className="flex-1">{t(`manage.areas.${a}.label`)}</span>
                 {a === 'wiki' && wikiUnseen > 0 && (
-                  <span className="w-2 h-2 rounded-full bg-accent" role="img" aria-label={t('manage.tabs.wikiAiUnseen', { count: wikiUnseen })} />
+                  <span className="w-2 h-2 rounded-full bg-accent dark:bg-night-primary" role="img" aria-label={t('manage.tabs.wikiAiUnseen', { count: wikiUnseen })} />
                 )}
                 {count > 0 && (
                   <span className="min-w-[24px] px-1.5 py-0.5 rounded-xs bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-mono text-label font-bold text-center">

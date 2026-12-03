@@ -53,7 +53,7 @@ export default function BenefitsSection() {
               { value: ALL, label: t('benefits.all') },
               ...categoryList.map((c) => ({
                 value: c.slug,
-                label: <CategoryLabel label={benefitCategoryName(c.slug, c, lang, t)} icon={<BenefitIcon slug={c.slug} />} colorVar={c.colorVar} active={active === c.slug} />,
+                label: <CategoryLabel label={benefitCategoryName(c.slug, c, lang, t)} icon={<BenefitIcon slug={c.slug} size={16} />} />,
               })),
             ]}
           />
@@ -89,23 +89,15 @@ export default function BenefitsSection() {
 // Category filter label: the category's colour dot + icon, then its name.
 function CategoryLabel({
   label,
-  active,
-  colorVar,
   icon,
 }: {
   label: string
-  active: boolean
-  colorVar?: string
   icon?: React.ReactNode
 }) {
   return (
     <span className="inline-flex items-center gap-2">
       {icon && (
-        <span
-          className={`inline-flex items-center justify-center w-5 h-5 rounded-full ${active ? '' : 'text-primary-800'}`}
-          style={!active && colorVar ? { backgroundColor: `var(${colorVar})` } : undefined}
-          aria-hidden="true"
-        >
+        <span className="inline-flex items-center justify-center w-4 h-4" aria-hidden="true">
           {icon}
         </span>
       )}

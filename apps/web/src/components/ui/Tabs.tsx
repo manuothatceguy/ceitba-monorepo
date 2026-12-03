@@ -10,9 +10,7 @@ export interface TabItem<T extends string> {
   dotLabel?: string
 }
 
-// The one tab strip for the site: mono uppercase labels with an underline
-// on the active tab, WAI-ARIA tabs semantics (roving tabindex, arrow/Home/End
-// keys). Scrolls sideways on narrow screens instead of wrapping.
+// The one tab strip for the site. Archivo semibold labels with a navy bar under the active tab and WAI-ARIA tabs semantics (roving tabindex, arrow/Home/End keys). It scrolls sideways on narrow screens instead of wrapping
 //
 // Give each panel id={`${idPrefix}-panel-${tab}`} and
 // aria-labelledby={`${idPrefix}-tab-${tab}`} when rendering it.
@@ -68,23 +66,23 @@ export default function Tabs<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(it.id)}
             className={[
-              'relative shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 font-mono text-label uppercase tracking-widest transition-colors duration-150',
+              'relative shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 font-body text-body-sm font-semibold transition-colors duration-150',
               selected
-                ? 'text-primary dark:text-primary-300 font-bold'
+                ? 'text-ink-primary dark:text-night-text'
                 : 'text-ink-secondary dark:text-night-muted hover:text-ink-primary dark:hover:text-night-text',
             ].join(' ')}
           >
             {it.label}
             {it.count != null && (
-              <span className="px-1.5 py-0.5 rounded-xs bg-primary-50 dark:bg-night-raised text-ink-secondary dark:text-night-muted font-mono text-label normal-case tracking-normal">
+              <span className="px-1.5 py-0.5 bg-ramp-5 dark:bg-primary-900 text-ink-secondary dark:text-night-muted font-mono text-label">
                 {it.count}
               </span>
             )}
             {it.dot && (
-              <span className="w-2 h-2 rounded-full bg-accent" role="img" aria-label={it.dotLabel} />
+              <span className="w-2 h-2 rounded-full bg-ramp-1 dark:bg-night-primary" role="img" aria-label={it.dotLabel} />
             )}
             {selected && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary dark:bg-primary-300 rounded-full" aria-hidden="true" />
+              <span className="absolute bottom-0 left-0 right-0 h-[3px] bg-navy dark:bg-night-primary" aria-hidden="true" />
             )}
           </button>
         )

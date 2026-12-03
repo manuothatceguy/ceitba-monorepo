@@ -73,7 +73,7 @@ async function captureSchedule(element: HTMLElement, fullDayNames: Record<string
     left: '-9999px',
     width: '1920px',
     height: '1080px',
-    backgroundColor: '#FAFAF8',
+    backgroundColor: '#FFFFFF',
     padding: '40px',
     overflow: 'hidden',
   })
@@ -245,7 +245,7 @@ export const SchedulerPreview: React.FC<SchedulerPreviewProps> = ({
         useCORS: true,
         allowTaint: true,
         logging: false,
-        backgroundColor: '#FAFAF8',
+        backgroundColor: '#FFFFFF',
         width: 1080,
         height: 1920,
       })

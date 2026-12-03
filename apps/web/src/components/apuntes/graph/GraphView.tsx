@@ -583,13 +583,13 @@ export default function GraphView({
         tabIndex={0}
         onKeyDown={onKeyDown}
         aria-label={t('wiki.graphUi.canvasAria')}
-        className="relative flex-1 min-h-[60vh] rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface overflow-hidden focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
+        className="relative flex-1 min-h-[60vh] rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface overflow-hidden focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-night-primary"
       >
         {!layout && <Skeleton className="absolute inset-0 rounded-none!" />}
         {svg}
 
         <ZoomControls
-          className="absolute bottom-3 right-3 shadow-card"
+          className="absolute bottom-3 right-3 shadow-overlay"
           onZoomIn={() => zoomAt(1.3, size.current.w / 2, size.current.h / 2)}
           onZoomOut={() => zoomAt(1 / 1.3, size.current.w / 2, size.current.h / 2)}
           onFit={() => fitTo(null)}
@@ -602,7 +602,7 @@ export default function GraphView({
 
         {selectedNode && (
           <div
-            className="absolute top-3 right-3 left-3 sm:left-auto sm:w-72 rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-card-hover p-4 flex flex-col gap-2 animate-fade-in"
+            className="absolute top-3 right-3 left-3 sm:left-auto sm:w-72 rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-overlay p-4 flex flex-col gap-2 animate-fade-in"
             role="dialog"
             aria-label={selectedNode.title}
           >

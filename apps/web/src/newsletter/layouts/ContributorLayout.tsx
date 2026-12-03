@@ -108,14 +108,14 @@ export default function ContributorLayout() {
             >
               <IconBell />
               {unread > 0 && (
-                <span aria-hidden="true" className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-ink-primary font-mono text-label font-bold flex items-center justify-center leading-none">
+                <span aria-hidden="true" className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white font-mono text-label font-bold flex items-center justify-center leading-none">
                   {unread > 9 ? '9+' : unread}
                 </span>
               )}
             </IconButton>
 
             {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-night-surface rounded-card border border-border dark:border-night-border shadow-card z-50 overflow-hidden">
+              <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-night-surface rounded-card border border-border dark:border-night-border shadow-overlay z-50 overflow-hidden">
                 <div className="flex items-center justify-between px-4 py-3 border-b border-border dark:border-night-border">
                   <p className="font-body text-body-sm font-semibold text-ink-primary">{t('contributor.notifications')}</p>
                   {unread > 0 && (

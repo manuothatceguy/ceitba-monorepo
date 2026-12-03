@@ -188,9 +188,12 @@
       "name": "ui system",
       "paths": [
         "apps/web/tailwind.config.*",
-        "apps/web/src/index.css"
+        "apps/web/src/index.css",
+        "apps/web/src/components/ui/**",
+        "apps/web/src/components/Modal.tsx"
       ],
       "docs": [
+        "apps/web/DESIGN.md",
         "docs/EDITORIAL_UI_SYSTEM.md"
       ]
     },

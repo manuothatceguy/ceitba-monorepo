@@ -136,7 +136,7 @@ export default function CitationMarker({ fileId, n, label, section, source }: Pr
           onPointerLeave={(e) => { if (e.pointerType === 'mouse') scheduleClose() }}
           onBlur={onBlur}
           style={{ top: pos?.top ?? -9999, left: pos?.left ?? -9999, width: `min(${POPOVER_WIDTH}px, calc(100vw - ${MARGIN * 2}px))` }}
-          className="fixed z-50 rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-card-hover p-3 flex flex-col gap-2 animate-fade-in"
+          className="fixed z-50 rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-overlay p-3 flex flex-col gap-2 animate-fade-in"
         >
           <div className="flex items-start gap-2">
             <span className="font-mono text-label text-ink-secondary dark:text-night-muted mt-0.5">[{n}]</span>

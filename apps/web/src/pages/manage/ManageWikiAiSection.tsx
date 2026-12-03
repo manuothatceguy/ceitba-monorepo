@@ -54,7 +54,7 @@ export default function ManageWikiAiSection() {
             label: (
               <span className="inline-flex items-center gap-2">
                 {t(`manage.wikiAi.views.${v}`)}
-                {unseen && <span className="w-2 h-2 rounded-full bg-accent" role="img" aria-label={t('manage.wikiAi.watch.unseen')} />}
+                {unseen && <span className="w-2 h-2 rounded-full bg-accent dark:bg-night-primary" role="img" aria-label={t('manage.wikiAi.watch.unseen')} />}
               </span>
             ),
           }

@@ -78,7 +78,7 @@ function Layout() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-page-bg">
+    <div className="flex flex-col min-h-screen bg-white dark:bg-night-bg">
       <Navbar />
       <AuthErrorBanner />
       <div className="flex-1">

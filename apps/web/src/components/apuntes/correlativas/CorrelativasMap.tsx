@@ -247,7 +247,7 @@ function CorrCard({ node: n, hasWiki, state, style, onFocusChange, model, showDe
     >
       <Link
         to={`/apuntes/${encodeURIComponent(n.id)}`}
-        className="flex-1 min-h-0 flex flex-col gap-0.5 pl-3 pr-9 py-2 rounded-card focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
+        className="flex-1 min-h-0 flex flex-col gap-0.5 pl-3 pr-9 py-2 rounded-card focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-night-primary"
         aria-describedby={n.deps.length ? `corr-deps-${cssId(n.id)}` : undefined}
       >
         <span className="font-mono text-label text-ink-secondary dark:text-night-muted">{n.id}</span>

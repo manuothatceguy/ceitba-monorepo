@@ -5,7 +5,7 @@ import { PanelSection } from './WikiArticle'
 
 const REASON_STYLES: Record<string, string> = {
   PREREQUISITE: 'bg-primary-50 text-primary-700 dark:bg-primary-900 dark:text-primary-200',
-  DEPENDENT: 'bg-accent-50 text-accent-700 dark:bg-accent-900/40 dark:text-accent-200',
+  DEPENDENT: 'bg-ramp-1 text-white dark:bg-night-primary dark:text-navy',
   LINKED: 'bg-border text-ink-secondary dark:bg-night-border dark:text-night-muted',
 }
 

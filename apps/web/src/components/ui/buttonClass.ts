@@ -1,7 +1,5 @@
 // The one button vocabulary for the whole site (main pages, /manage, the
-// scheduler and the newsletter): mono uppercase labels, rounded-sm, 44px
-// touch targets. Use <Button> where you can; buttonClass() is for links and
-// other elements that must look like a button.
+// scheduler and the newsletter). Square corners, Archivo semibold labels in sentence case and 44px touch targets, as in apps/web/DESIGN.md. Use Button where you can and buttonClass() for links and other elements that must look like a button
 
 export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'danger' | 'dangerGhost' | 'accent'
 export type ButtonSize = 'md' | 'sm'
@@ -9,14 +7,13 @@ export type ButtonSize = 'md' | 'sm'
 export type ButtonTextCase = 'label' | 'text'
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-xs whitespace-nowrap ' +
-  'transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:cursor-not-allowed'
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap ' +
+  'transition-[color,background-color,border-color,transform] duration-150 ease-out motion-safe:active:scale-[0.98] disabled:active:scale-100 ' +
+  'disabled:opacity-60 disabled:cursor-not-allowed aria-disabled:opacity-60 aria-disabled:cursor-not-allowed'
 
-// `label` is the kit's mono uppercase button label. `text` is for buttons
-// whose label is content rather than a command (a person's name, a subject),
-// which uppercase mono would garble.
+// label is the kit's command label. text is for buttons whose label is content rather than a command (a person's name, a subject), so it stays at body weight
 const TEXT_CASES: Record<ButtonTextCase, string> = {
-  label: 'font-mono text-label uppercase tracking-widest',
+  label: 'font-body font-semibold text-[0.9375rem] leading-tight',
   text: 'font-body text-body-sm',
 }
 
@@ -29,25 +26,23 @@ const SIZES: Record<ButtonSize, string> = {
 
 const VARIANTS: Record<ButtonVariant, string> = {
   // The single main action of a view.
-  primary: 'bg-primary text-white hover:bg-primary-600',
+  primary: 'bg-primary text-white hover:bg-navy dark:bg-ramp-1 dark:hover:brightness-110',
   // Secondary actions.
   outline:
-    'border border-border dark:border-night-border bg-white dark:bg-night-surface text-ink-primary dark:text-night-text hover:border-primary hover:text-primary',
+    'border-[1.5px] border-primary dark:border-night-primary bg-white dark:bg-transparent text-primary dark:text-night-primary hover:bg-primary-50 dark:hover:bg-primary-900',
   // Cancel and other low-emphasis actions.
-  ghost: 'text-ink-secondary dark:text-night-muted hover:text-ink-primary dark:hover:text-night-text hover:bg-primary-50 dark:hover:bg-night-raised',
+  ghost: 'text-ink-secondary dark:text-night-muted hover:text-ink-primary dark:hover:text-night-text hover:bg-primary-50 dark:hover:bg-primary-900',
   // Confirming an irreversible action (inside ConfirmDialog).
-  danger: 'bg-red-600 text-white hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600',
+  danger: 'bg-danger text-white hover:bg-danger/90',
   // Entry point to a destructive action (opens the confirmation).
-  dangerGhost: 'text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40',
-  // Warm call to action, used sparingly (e.g. sending the digest).
-  accent: 'bg-accent text-ink-primary hover:bg-accent-300',
+  dangerGhost: 'text-danger dark:text-danger-night hover:bg-danger-soft dark:hover:bg-danger/20',
+  // A second strong action next to the primary one (e.g. sending the digest). It used to be amber and is now the light ramp step with navy text
+  accent: 'bg-ramp-4 text-navy hover:bg-ramp-3 dark:bg-primary-900 dark:text-night-primary dark:hover:bg-primary dark:border-[1.5px] dark:border-night-primary',
 }
 
-// A selected toggle chip (`pressed` on an outline button, e.g. a multi-select
-// of professors): marked in primary without being a filled `primary`, which
-// stays the view's one main action.
+// A selected toggle chip (pressed on an outline button, e.g. a multi-select of professors) fills with navy, the same mark as an active ToggleGroup option
 const OUTLINE_PRESSED =
-  'border border-primary dark:border-primary-300 bg-primary-50 dark:bg-night-raised text-primary dark:text-primary-300 hover:bg-primary-100 dark:hover:bg-night-raised'
+  'border-[1.5px] border-navy dark:border-night-primary bg-navy dark:bg-night-primary text-white dark:text-navy'
 
 export function buttonClass({
   variant = 'primary',
@@ -73,9 +68,9 @@ export function buttonClass({
 export function iconButtonClass({ size = 'md', className = '' }: { size?: ButtonSize; className?: string } = {}) {
   const box = size === 'md' ? 'w-11 h-11' : 'w-11 h-11 sm:w-9 sm:h-9'
   return [
-    'inline-flex items-center justify-center shrink-0 rounded-xs transition-colors duration-150',
-    'text-ink-secondary dark:text-night-muted hover:text-ink-primary dark:hover:text-night-text hover:bg-primary-50 dark:hover:bg-night-raised',
-    'disabled:opacity-50 disabled:cursor-not-allowed',
+    'inline-flex items-center justify-center shrink-0 transition-colors duration-150',
+    'text-ink-secondary dark:text-night-muted hover:text-ink-primary dark:hover:text-night-text hover:bg-primary-50 dark:hover:bg-primary-900',
+    'disabled:opacity-60 disabled:cursor-not-allowed',
     box,
     className,
   ].filter(Boolean).join(' ')

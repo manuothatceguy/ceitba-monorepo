@@ -11,7 +11,7 @@ import NewsletterPageHeader from '../components/NewsletterPageHeader'
 
 const GEO_BG: Record<string, string> = {
   blue:   'bg-primary-500',
-  amber:  'bg-accent-400',
+  amber:  'bg-amber-400',
   green:  'bg-emerald-600',
   violet: 'bg-violet-600',
 }

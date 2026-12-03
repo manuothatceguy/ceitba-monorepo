@@ -91,7 +91,7 @@ export default function AdminSuggestionsPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px]">
               <thead>
-                <tr className="border-b border-border bg-surface">
+                <tr className="border-b border-border bg-ramp-5">
                   <Th>Tipo</Th>
                   <Th>Título</Th>
                   <Th>Propuesto por</Th>
@@ -121,7 +121,7 @@ function SuggestionRow({ item }: SuggestionRowProps) {
   const reviewPath = `/admin/suggestions/${item.resourceType}/${item.id}`
 
   return (
-    <tr className="border-b border-border last:border-b-0 hover:bg-surface transition-colors duration-100">
+    <tr className="border-b border-border last:border-b-0 hover:bg-ramp-5 transition-colors duration-100">
       <td className="px-4 py-3">
         <span className="font-mono text-label uppercase tracking-widest text-ink-secondary">
           {item.resourceType === 'article' ? 'Artículo' : 'Evento'}

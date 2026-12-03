@@ -72,7 +72,7 @@ const SearchBox: React.FC<SearchBoxProps> = ({ subjects, onSelectSubject }) => {
 
       {/* Dropdown results */}
       {isOpen && query.length > 0 && (
-        <div className="absolute w-full mt-1 bg-white dark:bg-night-surface rounded-card shadow-card border border-border dark:border-night-border max-h-60 overflow-y-auto z-50">
+        <div className="absolute w-full mt-1 bg-white dark:bg-night-surface rounded-card shadow-overlay border border-border dark:border-night-border max-h-60 overflow-y-auto z-50">
           {filteredSubjects.length > 0 ? (
             filteredSubjects.map((subject) => (
               <button

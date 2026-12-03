@@ -129,7 +129,7 @@ export default function AuthMenu() {
           role="menu"
           aria-label={t('auth.accountMenu')}
           onKeyDown={onMenuKeyDown}
-          className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-night-surface border border-border dark:border-night-border rounded-card shadow-card-hover py-1 z-50"
+          className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-night-surface border border-border dark:border-night-border rounded-card shadow-overlay py-1 z-50"
         >
           <div className="px-3 py-2 border-b border-border dark:border-night-border">
             <p className="font-body text-body-sm font-semibold text-ink-primary dark:text-night-text truncate">

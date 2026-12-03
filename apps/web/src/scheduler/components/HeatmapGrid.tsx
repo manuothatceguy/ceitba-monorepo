@@ -163,7 +163,7 @@ const HeatmapGrid: React.FC<HeatmapGridProps> = ({ model }) => {
                       backgroundColor: `rgba(26, 60, 110, ${opacity})`,
                       zIndex: 2,
                       cursor: 'pointer',
-                      color: opacity > 0.55 ? '#FAFAF8' : '#1C1C1E',
+                      color: opacity > 0.55 ? '#FFFFFF' : '#0F1F38',
                     }}
                   >
                     {/* Always-visible X/Z badge in the top-right corner. */}
@@ -171,7 +171,7 @@ const HeatmapGrid: React.FC<HeatmapGridProps> = ({ model }) => {
                       className="absolute top-0.5 right-0.5 px-1 rounded-xs font-mono text-[10px] leading-tight"
                       style={{
                         backgroundColor: opacity > 0.55 ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.7)',
-                        color: opacity > 0.55 ? '#FAFAF8' : '#1A3C6E',
+                        color: opacity > 0.55 ? '#FFFFFF' : '#1A3C6E',
                       }}
                     >
                       {overlapCount}/{model.participantCount}
@@ -184,8 +184,8 @@ const HeatmapGrid: React.FC<HeatmapGridProps> = ({ model }) => {
                     )}
                     {isHovered && (
                       <div
-                        className="absolute left-full ml-2 z-50 min-w-48 max-w-[18rem] p-2 bg-white dark:bg-night-surface border border-border dark:border-night-border rounded-card shadow-card-hover pointer-events-none"
-                        style={{ top: 0, color: '#1C1C1E' }}
+                        className="absolute left-full ml-2 z-50 min-w-48 max-w-[18rem] p-2 bg-white dark:bg-night-surface border border-border dark:border-night-border rounded-card shadow-overlay pointer-events-none"
+                        style={{ top: 0, color: '#0F1F38' }}
                       >
                         <div className="font-mono text-label uppercase tracking-widest text-ink-secondary dark:text-night-muted">
                           {formatMinute(b.fromMinute)} – {formatMinute(b.toMinute)} · {t(`days.${day}`)}

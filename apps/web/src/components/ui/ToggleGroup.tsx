@@ -6,10 +6,7 @@ export interface ToggleOption<T> {
   key?: string
 }
 
-// Filter/choice toggles from the editorial system (§7 "Filter/tab toggles"):
-// mono uppercase, rounded-sm, active = bg-primary, aria-pressed. `joined`
-// renders the single segmented control (few options, e.g. Claro | Oscuro);
-// otherwise the buttons wrap as separate chips (filters with many values).
+// Filter and choice toggles with aria-pressed. The active option fills with navy. joined renders one segmented control for few options (Claro | Oscuro), otherwise the buttons wrap as separate square chips for filters with many values
 export default function ToggleGroup<T extends string | number | null>({
   options,
   value,
@@ -35,7 +32,7 @@ export default function ToggleGroup<T extends string | number | null>({
       aria-labelledby={labelledBy}
       className={
         joined
-          ? `inline-flex rounded-xs border border-border dark:border-night-border overflow-hidden ${className}`
+          ? `inline-flex border-[1.5px] border-navy dark:border-night-primary ${className}`
           : `flex flex-wrap gap-2 ${className}`
       }
     >
@@ -48,11 +45,11 @@ export default function ToggleGroup<T extends string | number | null>({
             aria-pressed={active}
             onClick={() => onChange(opt.value)}
             className={[
-              'inline-flex items-center justify-center whitespace-nowrap min-h-[44px] sm:min-h-[36px] px-3 font-mono text-label uppercase tracking-widest transition-colors duration-150',
-              joined ? 'flex-1 border-l first:border-l-0' : 'rounded-xs border',
+              'inline-flex items-center justify-center whitespace-nowrap min-h-[44px] sm:min-h-[36px] px-3 font-body text-body-sm font-semibold transition-colors duration-150',
+              joined ? 'flex-1 border-l-[1.5px] first:border-l-0 border-navy dark:border-night-primary' : 'border-[1.5px]',
               active
-                ? 'bg-primary text-white border-primary'
-                : `text-ink-secondary dark:text-night-muted hover:text-primary dark:hover:text-primary-300 border-border dark:border-night-border ${joined ? 'bg-white dark:bg-night-surface hover:bg-primary-50 dark:hover:bg-night-raised' : 'hover:border-primary'}`,
+                ? 'bg-navy text-white border-navy dark:bg-night-primary dark:text-navy dark:border-night-primary'
+                : `text-ink-secondary dark:text-night-muted hover:text-ink-primary dark:hover:text-night-text ${joined ? 'bg-white dark:bg-transparent hover:bg-primary-50 dark:hover:bg-primary-900' : 'border-ramp-2 hover:border-primary dark:hover:border-night-primary'}`,
             ].join(' ')}
           >
             {opt.label}

@@ -16,8 +16,8 @@
 }
 .article-prose > * + * { margin-top: 1.25rem; }
 .article-prose h1,
-.article-prose h2 { @apply font-display text-h4 font-bold text-ink-primary; margin-top: 2.5rem; }
-.article-prose h3 { @apply font-display text-h5 font-bold text-ink-primary; margin-top: 2rem; }
+.article-prose h2 { @apply font-display text-h4 text-ink-primary; margin-top: 2.5rem; font-variation-settings: 'wdth' 112; }
+.article-prose h3 { @apply font-display text-h5 text-ink-primary; margin-top: 2rem; font-variation-settings: 'wdth' 112; }
 .article-prose h4 { @apply font-body text-body-lg font-bold text-ink-primary; margin-top: 1.75rem; }
 .article-prose > :first-child { margin-top: 0; }
 .article-prose h1 + *, .article-prose h2 + *, .article-prose h3 + *, .article-prose h4 + * { margin-top: 0.75rem; }
@@ -47,14 +47,14 @@
 .article-prose pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
 .article-prose table { width: 100%; border-collapse: collapse; @apply text-body-sm; }
 .article-prose th, .article-prose td { @apply border border-border; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
-.article-prose th { @apply bg-surface font-semibold; }
+.article-prose th { @apply bg-ramp-5 font-semibold; }
 .article-prose th > p, .article-prose td > p { margin: 0; }
 .article-prose__table { overflow-x: auto; }
 .article-prose .mermaid-diagram { display: flex; justify-content: center; margin-left: 0; margin-right: 0; overflow-x: auto; }
 .article-prose .mermaid-diagram svg { max-width: 100%; height: auto; }
 .article-prose .mermaid-diagram--loading { min-height: 8rem; @apply rounded-card bg-surface; }
 .article-prose .mermaid-diagram--error { flex-direction: column; }
-.article-prose .mermaid-diagram--error figcaption { @apply font-mono text-label text-amber-700; margin-bottom: 0.5rem; }
+.article-prose .mermaid-diagram--error figcaption { @apply font-mono text-label text-danger; margin-bottom: 0.5rem; }
 
 html.dark .article-prose { color: theme('colors.night.text'); }
 html.dark .article-prose h1, html.dark .article-prose h2, html.dark .article-prose h3, html.dark .article-prose h4 { color: theme('colors.night.text'); }
@@ -76,7 +76,7 @@ html.dark .article-prose th, html.dark .article-prose td, html.dark .article-pro
   opacity: 0.6;
 }
 .article-editor img.ProseMirror-selectednode { outline: 3px solid theme('colors.accent.DEFAULT'); }
-.article-editor .selectedCell { background-color: rgba(245, 166, 35, 0.15); }
+.article-editor .selectedCell { background-color: rgba(147, 169, 201, 0.25); }
 .article-editor .tableWrapper { overflow-x: auto; }
 .article-editor .code-block-node { margin-top: 1.25rem; }
 .article-editor .code-block-node pre { border-top-left-radius: 0; border-top-right-radius: 0; margin: 0; }
@@ -101,4 +101,4 @@ html.dark .code-block-node__preview { background-color: theme('colors.night.surf
 html.dark .code-block-node__preview > p,
 html.dark .article-editor p.is-editor-empty:first-child::before { color: theme('colors.night.muted'); }
 html.dark .article-prose .mermaid-diagram--loading { background-color: theme('colors.night.bg'); }
-html.dark .article-prose .mermaid-diagram--error figcaption { color: theme('colors.amber.400'); }
+html.dark .article-prose .mermaid-diagram--error figcaption { color: theme('colors.danger.night'); }

@@ -423,7 +423,7 @@ function Overrides({ overrides, models, onChange }: {
         <div className="relative sm:w-80">
           <input type="search" value={adding} onChange={(e) => setAdding(e.target.value)} placeholder={t('manage.wikiAi.settings.addOverride')} aria-label={t('manage.wikiAi.settings.addOverride')} className={inputClass()} />
           {suggestions.length > 0 && (
-            <ul className="absolute z-20 left-0 right-0 mt-1 max-h-56 overflow-y-auto rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-card-hover">
+            <ul className="absolute z-20 left-0 right-0 mt-1 max-h-56 overflow-y-auto rounded-card border border-border dark:border-night-border bg-white dark:bg-night-surface shadow-overlay">
               {suggestions.map((s) => (
                 <li key={s.subjectId}>
                   <button

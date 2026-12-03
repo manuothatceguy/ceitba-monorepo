@@ -102,7 +102,7 @@ export default function Modal({ title, children, footer, onClose, busy = false, 
   // and trap the dialog inside it.
   return createPortal(
     <div
-      className="fixed inset-0 z-50 bg-black/40 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-navy/50 dark:bg-black/60 overflow-y-auto"
       onMouseDown={(e) => { pressedBackdrop.current = isBackdrop(e.target, e.currentTarget) }}
       onClick={(e) => {
         if (pressedBackdrop.current && isBackdrop(e.target, e.currentTarget) && !busy) onClose()
@@ -116,9 +116,9 @@ export default function Modal({ title, children, footer, onClose, busy = false, 
           aria-modal="true"
           aria-labelledby={titleId}
           tabIndex={-1}
-          className={`w-full ${WIDTHS[size]} my-8 bg-white dark:bg-night-surface rounded-card border border-border dark:border-night-border p-6 flex flex-col gap-4 outline-hidden`}
+          className={`w-full ${WIDTHS[size]} my-8 bg-white dark:bg-night-surface border border-border dark:border-night-border shadow-overlay p-6 flex flex-col gap-4 outline-hidden`}
         >
-          <h3 id={titleId} className="font-display font-bold text-h4 text-ink-primary dark:text-night-text">
+          <h3 id={titleId} className="font-display text-h4 text-ink-primary dark:text-night-text">
             {title}
           </h3>
           {children}

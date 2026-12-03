@@ -31,7 +31,7 @@ const COLORS = ['blue', 'amber', 'green', 'violet'] as const
 type OrgColor = (typeof COLORS)[number]
 const COLOR_BG: Record<OrgColor, string> = {
   blue:   'bg-primary-500',
-  amber:  'bg-accent-400',
+  amber:  'bg-amber-400',
   green:  'bg-emerald-600',
   violet: 'bg-violet-600',
 }

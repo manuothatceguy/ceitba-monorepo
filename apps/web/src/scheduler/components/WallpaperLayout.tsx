@@ -80,9 +80,9 @@ const WallpaperLayout = forwardRef<HTMLDivElement, WallpaperLayoutProps>(
           width: '1080px',
           height: '1920px',
           padding: '64px 56px',
-          backgroundColor: '#FAFAF8',
-          color: '#1C1C1E',
-          fontFamily: '"Source Sans 3", system-ui, sans-serif',
+          backgroundColor: '#FFFFFF',
+          color: '#0F1F38',
+          fontFamily: '"Archivo", system-ui, sans-serif',
           display: 'flex',
           flexDirection: 'column',
           boxSizing: 'border-box',
@@ -95,12 +95,12 @@ const WallpaperLayout = forwardRef<HTMLDivElement, WallpaperLayoutProps>(
             fontSize: '20px',
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
-            color: '#6B7280',
+            color: '#556173',
           }}>
             CEITBA · {t('nav.scheduler')}
           </span>
           <h1 style={{
-            fontFamily: '"Fraunces", serif',
+            fontFamily: '"Archivo", system-ui, sans-serif',
             fontSize: '84px',
             fontWeight: 800,
             lineHeight: 1.05,
@@ -116,7 +116,7 @@ const WallpaperLayout = forwardRef<HTMLDivElement, WallpaperLayoutProps>(
               fontSize: '21px',
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: '#6B7280',
+              color: '#556173',
               marginTop: '6px',
             }}>
               {subtitle}
@@ -145,7 +145,7 @@ const WallpaperLayout = forwardRef<HTMLDivElement, WallpaperLayoutProps>(
               >
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   <span style={{
-                    fontFamily: '"Fraunces", serif',
+                    fontFamily: '"Archivo", system-ui, sans-serif',
                     fontSize: `${dayLabelFont}px`,
                     fontWeight: 700,
                     color: '#1A3C6E',
@@ -158,7 +158,7 @@ const WallpaperLayout = forwardRef<HTMLDivElement, WallpaperLayoutProps>(
                     fontSize: '14px',
                     letterSpacing: '0.18em',
                     textTransform: 'uppercase',
-                    color: '#6B7280',
+                    color: '#556173',
                   }}>
                     {dayBlocks.length === 0
                       ? t('wallpaper.freeDay')
@@ -188,17 +188,17 @@ const WallpaperLayout = forwardRef<HTMLDivElement, WallpaperLayoutProps>(
                         color: '#1A3C6E',
                         whiteSpace: 'nowrap',
                         // Optical alignment: nudge the mono baseline down so
-                        // it sits on the Fraunces cap line rather than above it.
+                        // it sits on the Archivo cap line rather than above it.
                         paddingTop: '4px',
                       }}>
                         {b.timeFrom}–{b.timeTo}
                       </span>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', minWidth: 0 }}>
                         <span style={{
-                          fontFamily: '"Fraunces", serif',
+                          fontFamily: '"Archivo", system-ui, sans-serif',
                           fontSize: `${subjectFont}px`,
                           fontWeight: 700,
-                          color: '#1C1C1E',
+                          color: '#0F1F38',
                           // Generous line-height keeps descenders from being
                           // clipped under html2canvas's font-fallback metrics.
                           // No overflow:hidden — without whiteSpace:nowrap it
@@ -213,7 +213,7 @@ const WallpaperLayout = forwardRef<HTMLDivElement, WallpaperLayoutProps>(
                           fontSize: `${metaFont}px`,
                           letterSpacing: '0.12em',
                           textTransform: 'uppercase',
-                          color: '#6B7280',
+                          color: '#556173',
                           lineHeight: 1.4,
                         }}>
                           {b.subject_id} · {t('commission.commission')} {b.commission}

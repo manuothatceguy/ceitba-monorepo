@@ -38,7 +38,7 @@ interface FormErrors {
 
 const COLOR_OPTIONS = [
   { value: 'blue',   label: 'Azul',    cls: 'bg-primary-500' },
-  { value: 'amber',  label: 'Ámbar',   cls: 'bg-accent-400'  },
+  { value: 'amber',  label: 'Ámbar',   cls: 'bg-amber-400'  },
   { value: 'green',  label: 'Verde',   cls: 'bg-emerald-600' },
   { value: 'violet', label: 'Violeta', cls: 'bg-violet-600'  },
 ]

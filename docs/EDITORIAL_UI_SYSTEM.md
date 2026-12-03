@@ -1,4 +1,9 @@
 # Editorial UI System
+
+> **Superseded for the student side** by `docs/adr/0005-student-visual-system.md` and `apps/web/DESIGN.md`
+> (colors, type, shapes, elevation, icons). The tokens it lists now resolve to the new values. Staff screens
+> (`/manage`, the newsletter admin) still follow its layout rules (§11) until the redesign reaches them; the last
+> redesign ticket removes this doc.
 ### A design + implementation guide for warm, content-first SPAs
 
 This document captures every UI decision made in a production student newsletter

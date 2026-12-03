@@ -5,11 +5,12 @@ import { iconButtonClass } from './buttonClass'
 
 export type AlertTone = 'error' | 'success' | 'warning' | 'info'
 
+// Red and green are the only state colors. A warning has no amber any more, so it is a notice with the navy bar, heavier than the info bar
 const TONES: Record<AlertTone, string> = {
-  error:   'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-900',
-  success: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-900',
-  warning: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900',
-  info:    'bg-primary-50 text-primary-700 border-primary-100 dark:bg-primary-900/40 dark:text-primary-200 dark:border-primary-800',
+  error:   'bg-danger-soft border-danger dark:bg-danger/15 dark:border-danger-night',
+  success: 'bg-success-soft border-success dark:bg-success/15 dark:border-success-night',
+  warning: 'bg-ramp-5 border-navy dark:bg-primary-900 dark:border-night-primary',
+  info:    'bg-ramp-5 border-ramp-2 dark:bg-primary-900 dark:border-ramp-2',
 }
 
 // Inline banner for errors, confirmations and notices. Errors that can be
@@ -34,7 +35,7 @@ export default function Alert({
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`flex flex-wrap items-start gap-x-3 gap-y-2 pl-3 pr-1 py-1 rounded-xs border font-body text-body-sm ${TONES[tone]} ${className}`}
+      className={`flex flex-wrap items-start gap-x-3 gap-y-2 pl-3 pr-1 py-1 border-l-4 font-body text-body-sm text-ink-primary dark:text-night-text ${TONES[tone]} ${className}`}
     >
       <div className="flex-1 min-w-48 py-1.5">
         {title && <p className="font-semibold">{title}</p>}

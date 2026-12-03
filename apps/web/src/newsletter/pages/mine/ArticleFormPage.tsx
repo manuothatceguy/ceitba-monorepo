@@ -35,7 +35,7 @@ import { useQueueOptional } from '@/pages/manage/review/queueContext'
 
 const COLOR_SCHEMES = [
   { value: 'blue',   bg: 'bg-primary-500' },
-  { value: 'amber',  bg: 'bg-accent-400'  },
+  { value: 'amber',  bg: 'bg-amber-400'  },
   { value: 'green',  bg: 'bg-emerald-600' },
   { value: 'violet', bg: 'bg-violet-600'  },
 ]

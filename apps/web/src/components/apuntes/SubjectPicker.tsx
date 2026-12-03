@@ -194,7 +194,7 @@ export default function SubjectPicker({ value, inherited, onChange, disabled, la
           <ul
             id={listId}
             role="listbox"
-            className="absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-y-auto bg-white dark:bg-night-surface border border-border dark:border-night-border rounded-card shadow-card-hover py-1"
+            className="absolute z-30 left-0 right-0 mt-1 max-h-64 overflow-y-auto bg-white dark:bg-night-surface border border-border dark:border-night-border rounded-card shadow-overlay py-1"
           >
             {clearable && (
               <li
